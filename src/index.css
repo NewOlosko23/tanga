@@ -1,1 +1,389 @@
 @import "tailwindcss";
+
+@theme {
+  /* Tangatanga Trails color system. Every neutral is tinted toward the forest-green hue. */
+  --color-ink: oklch(21% 0.025 155); /* #16261C */
+  --color-ink-soft: oklch(26% 0.028 155);
+  --color-parchment: oklch(96% 0.018 85); /* #F6F1E3 */
+  --color-parchment-deep: oklch(92.5% 0.023 82);
+  --color-paper: oklch(98.5% 0.013 85);
+  --color-ember: oklch(70% 0.16 48); /* #E2872E, the one accent */
+  --color-ember-bright: oklch(74.5% 0.155 55);
+  --color-ember-deep: oklch(50% 0.13 50); /* text-safe ember on light grounds */
+  --color-moss: oklch(55% 0.05 150); /* #4F6B57 support tone */
+  --color-soft-ink: oklch(34% 0.02 150); /* #2C362F */
+  --color-sand-line: oklch(87% 0.02 80); /* #DCD2BB */
+
+  --font-display: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-hand: "Gochi Hand", "Comic Sans MS", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember-deep);
+    outline-offset: 3px;
+  }
+
+  .t-dark :focus-visible,
+  .t-dark:focus-visible {
+    outline-color: var(--color-ember);
+  }
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* ---------- Type scale (1.25 ratio, desktop / mobile) ---------- */
+  .text-hero {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-size: clamp(2.5rem, 1.35rem + 4.4vw, 4rem);
+  }
+
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-size: clamp(2.125rem, 1.45rem + 2.5vw, 3.25rem);
+  }
+
+  .text-h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  }
+
+  .text-h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.3;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  }
+
+  .text-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) {
+    .text-body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .text-meta {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  @media (min-width: 768px) {
+    .text-meta {
+      font-size: 0.875rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+    line-height: 1;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 120ms ease-out,
+      background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ember {
+    background-color: var(--color-ember);
+    color: var(--color-ink);
+  }
+  .btn-ember:hover {
+    background-color: var(--color-ember-bright);
+  }
+
+  .btn-outline-light {
+    border: 1px solid oklch(96% 0.018 85 / 0.4);
+    color: var(--color-parchment);
+  }
+  .btn-outline-light:hover {
+    background-color: oklch(96% 0.018 85 / 0.12);
+    border-color: oklch(96% 0.018 85 / 0.65);
+  }
+
+  .btn-outline-dark {
+    border: 1px solid oklch(21% 0.025 155 / 0.25);
+    color: var(--color-ink);
+  }
+  .btn-outline-dark:hover {
+    border-color: var(--color-ink);
+    background-color: oklch(21% 0.025 155 / 0.05);
+  }
+
+  /* Animated underline link */
+  .link-trail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .link-trail::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1.5px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left center;
+    transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .link-trail:hover::after,
+  .link-trail:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* ---------- Form fields ---------- */
+  .field {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--color-sand-line);
+    background-color: var(--color-paper);
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    transition:
+      border-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .field::placeholder {
+    color: oklch(34% 0.02 150 / 0.55);
+  }
+  .field:hover {
+    border-color: oklch(55% 0.05 150 / 0.6);
+  }
+  .field:focus {
+    border-color: var(--color-ember-deep);
+  }
+  .field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-ember-deep);
+  }
+
+  .field-label {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.4rem;
+    color: var(--color-ink);
+  }
+
+  /* ---------- Motion ---------- */
+
+  /* Section reveal on scroll: opacity + 16px rise, 500ms */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Image hover: scale the image only, inside overflow-hidden */
+  @media (hover: hover) and (pointer: fine) {
+    .img-zoom img {
+      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .img-zoom:hover img,
+    .img-zoom:focus-within img {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Hero entrance, once on load */
+  .hero-rise {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: hero-rise 650ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  @keyframes hero-rise {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Trail draw-in: 900ms, once on load */
+  .trail-draw-mask {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trail-draw 900ms cubic-bezier(0.77, 0, 0.175, 1) 400ms forwards;
+  }
+  @keyframes trail-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .trail-dot {
+    opacity: 0;
+    animation: trail-dot-in 300ms ease-out 1250ms forwards;
+  }
+  @keyframes trail-dot-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Global thread fades in once */
+  .thread-fade {
+    opacity: 0;
+    animation: thread-in 700ms ease-out 700ms forwards;
+  }
+  @keyframes thread-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Mobile menu drawer: 220ms drawer curve */
+  .drawer-panel {
+    transition:
+      transform 220ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .drawer-backdrop {
+    transition: opacity 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Sticky mobile WhatsApp bar: 200ms fade + slide */
+  .sticky-wa {
+    transition:
+      opacity 200ms ease-out,
+      transform 200ms ease-out;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-row {
+    scroll-snap-type: x proximity;
+  }
+  .snap-row > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Reduced motion: keep fades, drop transforms and the draw-in ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    transform: none;
+    transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .trail-draw-mask {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .trail-dot,
+  .thread-fade {
+    animation: none;
+    opacity: 1;
+  }
+  .drawer-panel,
+  .drawer-backdrop,
+  .sticky-wa {
+    transition-duration: 1ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .img-zoom:hover img,
+    .img-zoom:focus-within img {
+      transform: none;
+    }
+  }
+}
