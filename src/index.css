@@ -320,6 +320,21 @@
     }
   }
 
+  /* Destination preview swap: quick crossfade + settle */
+  .dest-swap {
+    animation: dest-in 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes dest-in {
+    from {
+      opacity: 0.15;
+      transform: scale(1.025);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
   /* Mobile menu drawer: 220ms drawer curve */
   .drawer-panel {
     transition:
@@ -374,6 +389,17 @@
   .thread-fade {
     animation: none;
     opacity: 1;
+  }
+  .dest-swap {
+    animation-name: dest-in-fade;
+  }
+  @keyframes dest-in-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
   .drawer-panel,
   .drawer-backdrop,
