@@ -8,6 +8,8 @@ export type Testimonial = {
   name: string;
   trip: string;
   initials: string;
+  /** Route tag shown on the card, ties the quote to a real place. */
+  place: string;
 };
 
 export const testimonials: Testimonial[] = [
@@ -17,6 +19,7 @@ export const testimonials: Testimonial[] = [
     name: "Amara and Josh",
     trip: "Maasai Mara, three days",
     initials: "AJ",
+    place: "Maasai Mara",
   },
   {
     quote:
@@ -24,6 +27,7 @@ export const testimonials: Testimonial[] = [
     name: "Wanjiku K.",
     trip: "Amboseli day safari",
     initials: "WK",
+    place: "Amboseli",
   },
   {
     quote:
@@ -31,5 +35,6 @@ export const testimonials: Testimonial[] = [
     name: "Daniel M.",
     trip: "Custom bush and coast journey",
     initials: "DM",
+    place: "Bush and Coast",
   },
 ];

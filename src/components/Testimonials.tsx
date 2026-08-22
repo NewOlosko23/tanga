@@ -1,5 +1,20 @@
-import { ArrowRight, Quotes } from "@phosphor-icons/react";
+import { ArrowRight, MapPinLine, Quotes } from "@phosphor-icons/react";
 import { testimonials } from "../data/testimonials";
+
+function PlaceTag({ place, tone }: { place: string; tone: "dark" | "light" }) {
+  return (
+    <span
+      className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-meta ${
+        tone === "dark"
+          ? "border-parchment/20 bg-parchment/10 text-parchment/85"
+          : "border-moss/30 bg-moss/10 text-moss"
+      }`}
+    >
+      <MapPinLine size={13} weight="bold" />
+      {place}
+    </span>
+  );
+}
 import Eyebrow from "./Eyebrow";
 import Reveal from "./Reveal";
 
@@ -48,7 +63,10 @@ export default function Testimonials() {
           {/* Lead quote: dark anchor card */}
           <Reveal className="lg:col-span-6">
             <figure className="t-dark flex h-full flex-col rounded-[28px] bg-ink p-7 md:p-10">
-              <Quotes size={30} weight="fill" className="text-ember" />
+              <div className="flex items-center justify-between gap-4">
+                <Quotes size={30} weight="fill" className="text-ember" />
+                <PlaceTag place={lead.place} tone="dark" />
+              </div>
               <blockquote className="mt-6 flex-1">
                 <p className="font-display text-xl font-medium leading-snug text-parchment md:text-[1.7rem] md:leading-[1.35]">
                   &ldquo;{lead.quote}&rdquo;
@@ -84,6 +102,9 @@ export default function Testimonials() {
           <div className="flex flex-col gap-5 lg:col-span-6">
             <Reveal delay={80}>
               <figure className="flex h-full flex-col rounded-[18px] border border-sand-line bg-parchment-deep p-6 md:p-8">
+                <div className="mb-4">
+                  <PlaceTag place={second.place} tone="light" />
+                </div>
                 <blockquote className="flex-1">
                   <p className="font-display text-lg font-medium leading-snug text-ink">
                     &ldquo;{second.quote}&rdquo;
@@ -103,6 +124,9 @@ export default function Testimonials() {
 
             <Reveal delay={140}>
               <figure className="flex h-full flex-col rounded-[18px] border border-sand-line bg-paper p-6 md:p-8">
+                <div className="mb-4">
+                  <PlaceTag place={third.place} tone="light" />
+                </div>
                 <blockquote className="flex-1">
                   <p className="font-display text-lg font-medium leading-snug text-ink">
                     &ldquo;{third.quote}&rdquo;
