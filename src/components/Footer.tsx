@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   EnvelopeSimple,
   FacebookLogo,
   InstagramLogo,
@@ -7,21 +8,72 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { destinations } from "../data/destinations";
-import { navLinks, site, socials } from "../data/site";
+import { defaultWhatsappMessage, navLinks, site, socials, whatsappUrl } from "../data/site";
+
+const BACKDROP_IMAGE =
+  "https://image.qwenlm.ai/generated-images/f4c1a9e6-9b77-4b80-b1c7-c818db987d92/_result.png";
 
 type FooterProps = {
   onChooseDestination: (name: string) => void;
 };
 
 /**
- * Ink footer. Moss is used sparingly for small accent text;
- * ember is reserved for link hover states only.
+ * Closing CTA and footer combined into one continuous dark section,
+ * sharing the sunset photograph as a single background.
  */
 export default function Footer({ onChooseDestination }: FooterProps) {
   return (
-    <footer id="contact" className="t-dark relative bg-ink pb-28 pt-16 text-parchment md:pb-10">
-      <div className="container-x">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <footer id="contact" className="t-dark relative overflow-hidden bg-ink text-parchment">
+      {/* One shared photograph behind the CTA and the footer */}
+      <img
+        src={BACKDROP_IMAGE}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover opacity-40"
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="absolute inset-0 bg-ink/80" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/75 to-ink"
+        aria-hidden="true"
+      />
+
+      <div className="relative">
+        {/* Closing CTA band */}
+        <div className="container-x flex flex-col gap-10 pb-16 pt-20 md:flex-row md:items-center md:justify-between md:pb-20 md:pt-24">
+          <div className="max-w-xl">
+            <h2 className="text-display">
+              Prefer to talk it <em className="italic text-ember">through</em>?
+            </h2>
+            <p className="text-body mt-5 text-parchment/80">
+              Send a message and the conversation starts there. No waiting on hold, no talking to
+              strangers. Just you, Tangatanga, and the open road.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3.5 sm:flex-row md:flex-col lg:flex-row">
+            <a
+              href={whatsappUrl(defaultWhatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ember px-7 py-3.5 text-base"
+            >
+              <WhatsappLogo size={19} weight="fill" />
+              WhatsApp Tangatanga Trails
+            </a>
+            <a href="#enquire" className="btn btn-outline-light px-7 py-3.5 text-base">
+              Plan My Safari
+              <ArrowRight size={18} weight="bold" />
+            </a>
+          </div>
+        </div>
+
+        {/* Hairline divider between CTA and the footer proper */}
+        <div className="container-x" aria-hidden="true">
+          <div className="border-t border-parchment/15" />
+        </div>
+
+        {/* Footer proper */}
+        <div className="container-x grid gap-12 pb-10 pt-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <p className="font-display text-xl font-bold tracking-tight">
               Tangatanga<span className="ml-1.5 font-semibold italic text-ember">Trails</span>
@@ -50,7 +102,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
               })}
               <li>
                 <a
-                  href="https://wa.me/254700000000"
+                  href={whatsappUrl(defaultWhatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
@@ -138,16 +190,13 @@ export default function Footer({ onChooseDestination }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-parchment/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-4 border-t border-parchment/10 pb-28 pt-7 sm:flex-row sm:items-center sm:justify-between md:pb-10">
           <p className="text-meta text-parchment/50">
             © 2026 {site.name}. All roads lead somewhere.
           </p>
           <div className="flex items-center gap-6">
             <p className="text-meta text-moss">Karibu Kenya.</p>
-            <a
-              href="#top"
-              className="link-trail text-meta text-parchment/70 hover:text-ember"
-            >
+            <a href="#top" className="link-trail text-meta text-parchment/70 hover:text-ember">
               Back to top
             </a>
           </div>

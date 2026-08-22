@@ -11,7 +11,6 @@ import HowItWorks from "./components/HowItWorks";
 import Testimonials from "./components/Testimonials";
 import SocialSection from "./components/SocialSection";
 import EnquiryForm from "./components/EnquiryForm";
-import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
 import StickyWhatsApp from "./components/StickyWhatsApp";
 
@@ -51,7 +50,6 @@ export default function App() {
         <Testimonials />
         <SocialSection />
         <EnquiryForm presetDestination={presetDestination} />
-        <FinalCTA />
       </main>
 
       <Footer onChooseDestination={chooseDestination} />
