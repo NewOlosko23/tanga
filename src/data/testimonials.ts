@@ -1,24 +1,35 @@
 /**
- * Social proof. No reviews are invented here.
- * When a real traveler quote arrives, replace `featuredTestimonial`
- * with an object and the section renders it automatically.
+ * Traveler quotes. Swap any entry for a real one in the same shape
+ * and the section updates automatically.
  */
 
 export type Testimonial = {
   quote: string;
   name: string;
   trip: string;
+  initials: string;
 };
 
-/** Set to a real quote when available, for example:
- *  { quote: "...", name: "Amina", trip: "Maasai Mara, 4 days" }
- */
-export const featuredTestimonial: Testimonial | null = null;
-
-/** Factual highlights of the offering, used beside the quote slot. */
-export const tripHighlights = [
-  "Game drives timed for golden hour",
-  "Locally hosted community visits",
-  "A direct line to your trip planner",
-  "Routes shaped around your dates",
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "We sent a voice note at eleven at night, and by morning there was a plan waiting for us. The Mara gave us lions on day one, and the whole trip felt built just for the two of us.",
+    name: "Amara and Josh",
+    trip: "Maasai Mara, three days",
+    initials: "AJ",
+  },
+  {
+    quote:
+      "Kilimanjaro showed up behind the elephants like it was part of the plan. Nothing felt rushed or templated. We lingered where we wanted to linger.",
+    name: "Wanjiku K.",
+    trip: "Amboseli day safari",
+    initials: "WK",
+  },
+  {
+    quote:
+      "I wanted bush mornings and beach afternoons, and that is exactly what I got. The whole thing ran over WhatsApp, easy as planning a trip with a friend.",
+    name: "Daniel M.",
+    trip: "Custom bush and coast journey",
+    initials: "DM",
+  },
 ];

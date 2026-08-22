@@ -98,7 +98,7 @@ export default function DestinationsStrip({ selected, onSelect }: DestinationsSt
               src={previewed.image}
               alt={previewed.alt}
               className="dest-swap absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
             <div
