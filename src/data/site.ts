@@ -1,7 +1,6 @@
 /**
  * Central site configuration for Tangatanga Trails.
- * Every editable business fact lives here so real details can be
- * swapped in later without touching any component code.
+ * Verified contact and address details live here as the single source of truth.
  */
 
 export const site = {
@@ -9,16 +8,18 @@ export const site = {
   /** "Tangatanga" means "to wander" in Swahili. */
   nameMeaning: "to wander",
   tagline:
-    "Safari and wildlife travel across Kenya, planned around the traveler, one trip at a time.",
+    "Personalised safari and wildlife travel across Kenya, planned around the traveler, one trip at a time.",
 
-  // Replace with the real WhatsApp number (digits only, country code first).
-  whatsappNumber: "254700000000",
-  whatsappDisplay: "+254 700 000 000",
+  /** International digits only, no '+' or spaces, for https://wa.me/ links. */
+  whatsappNumber: "254701969194",
+  whatsappDisplay: "+254 701 969 194",
+  telHref: "tel:+254701969194",
 
-  // Replace with the real inbox once one is set up.
+  /** Existing inbox configured on site; confirm mailbox routing before launch. */
   email: "hello@tangatangatrails.co.ke",
 
-  location: "Nairobi, Kenya",
+  address: "Avenue Building, Floor 3, Ngong Road, Nairobi, Kenya.",
+  location: "Avenue Building, Floor 3, Ngong Road, Nairobi, Kenya.",
 } as const;
 
 export const navLinks = [
@@ -28,11 +29,11 @@ export const navLinks = [
   { label: "About", href: "#why" },
 ] as const;
 
-/** Prefilled opener for the standalone WhatsApp CTA. */
+/** Prefilled opener for standalone WhatsApp CTAs. */
 export const defaultWhatsappMessage =
-  "Hello Tangatanga Trails, I would like to enquire about planning a safari.";
+  "Hello Tanga Trails, I would like to enquire about planning a trip.";
 
-/** Builds a wa.me deep link from any message. Single source of the number. */
+/** Builds a https://wa.me/254701969194 deep link from any message. */
 export function whatsappUrl(message: string): string {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
@@ -41,7 +42,6 @@ export const socials = [
   {
     id: "tiktok",
     label: "TikTok",
-    // Replace handles with the real accounts.
     handle: "@tangatangatrails",
     url: "https://www.tiktok.com/@tangatangatrails",
   },

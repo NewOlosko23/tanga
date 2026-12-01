@@ -7,8 +7,8 @@ export default function TrailThread() {
   return (
     <div
       aria-hidden="true"
-      className="thread-fade pointer-events-none absolute inset-y-0 z-[3] hidden w-16 min-[1440px]:block"
-      style={{ left: "clamp(8px, calc((100vw - 76rem) / 4), 140px)" }}
+      className="thread-fade pointer-events-none absolute inset-y-0 z-[3] hidden w-16 min-[1520px]:block"
+      style={{ left: "clamp(8px, calc((100vw - 88rem) / 4), 120px)" }}
     >
       <svg
         className="h-full w-full"

@@ -16,8 +16,8 @@ type RevealProps = {
 };
 
 /**
- * Scroll reveal: opacity 0 to 1 plus a 16px rise over 500ms,
- * staggered via `delay`. Never blocks interaction, runs once.
+ * Initial scroll reveal: opacity 0 to 1 plus a subtle 10px rise over 240ms ease-out,
+ * staggered via `delay` (~30ms steps). Never blocks interaction, runs once.
  * Reduced motion is handled in CSS (fade only, no transform).
  */
 export default function Reveal({

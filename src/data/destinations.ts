@@ -3,8 +3,17 @@
  * Swap images and notes freely as real routes are confirmed.
  */
 
+export type DestinationId =
+  | "maasai-mara"
+  | "amboseli"
+  | "tsavo"
+  | "lake-nakuru"
+  | "samburu"
+  | "nairobi"
+  | "diani";
+
 export type Destination = {
-  id: string;
+  id: DestinationId;
   name: string;
   note: string;
   image: string;

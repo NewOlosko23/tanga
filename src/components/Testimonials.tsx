@@ -1,5 +1,6 @@
 import { ArrowRight, MapPinLine, Quotes } from "@phosphor-icons/react";
-import { testimonials } from "../data/testimonials";
+import { useLanguage } from "../context/LanguageContext";
+import Reveal from "./Reveal";
 
 function PlaceTag({ place, tone }: { place: string; tone: "dark" | "light" }) {
   return (
@@ -15,8 +16,6 @@ function PlaceTag({ place, tone }: { place: string; tone: "dark" | "light" }) {
     </span>
   );
 }
-import Eyebrow from "./Eyebrow";
-import Reveal from "./Reveal";
 
 function InitialsAvatar({ initials, tone }: { initials: string; tone: "dark" | "light" }) {
   return (
@@ -36,7 +35,8 @@ function InitialsAvatar({ initials, tone }: { initials: string; tone: "dark" | "
  * one dark anchor card, two lighter companions.
  */
 export default function Testimonials() {
-  const [lead, second, third] = testimonials;
+  const { t } = useLanguage();
+  const [lead, second, third] = t.testimonials.items;
 
   return (
     <section id="travelers" className="relative bg-parchment py-20 md:py-28">
@@ -44,17 +44,12 @@ export default function Testimonials() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <Reveal>
-              <Eyebrow>From the Road</Eyebrow>
-            </Reveal>
-            <Reveal delay={60}>
-              <h2 className="text-display mt-6">
-                Word from <em className="italic">the road</em>.
-              </h2>
+              <h2 className="text-display">{t.testimonials.title}</h2>
             </Reveal>
           </div>
-          <Reveal delay={120}>
-            <p className="text-body max-w-sm text-soft-ink md:pb-2 md:text-right">
-              Travelers who wandered with Tangatanga, in their own words.
+          <Reveal delay={30}>
+            <p className="text-body text-soft-ink md:max-w-md md:pb-2 md:text-right">
+              {t.testimonials.subtitle}
             </p>
           </Reveal>
         </div>
@@ -62,13 +57,13 @@ export default function Testimonials() {
         <div className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-12">
           {/* Lead quote: dark anchor card */}
           <Reveal className="lg:col-span-6">
-            <figure className="t-dark flex h-full flex-col rounded-[28px] bg-ink p-7 md:p-10">
+            <figure className="t-dark flex h-full flex-col rounded-[24px] bg-ink p-6 sm:rounded-[28px] md:p-10">
               <div className="flex items-center justify-between gap-4">
                 <Quotes size={30} weight="fill" className="text-ember" />
                 <PlaceTag place={lead.place} tone="dark" />
               </div>
               <blockquote className="mt-6 flex-1">
-                <p className="font-display text-xl font-medium leading-snug text-parchment md:text-[1.7rem] md:leading-[1.35]">
+                <p className="font-display text-lg font-medium leading-snug text-parchment md:text-2xl md:leading-[1.35]">
                   &ldquo;{lead.quote}&rdquo;
                 </p>
               </blockquote>
@@ -100,13 +95,13 @@ export default function Testimonials() {
 
           {/* Two companion quotes */}
           <div className="flex flex-col gap-5 lg:col-span-6">
-            <Reveal delay={80}>
+            <Reveal delay={30}>
               <figure className="flex h-full flex-col rounded-[18px] border border-sand-line bg-parchment-deep p-6 md:p-8">
                 <div className="mb-4">
                   <PlaceTag place={second.place} tone="light" />
                 </div>
                 <blockquote className="flex-1">
-                  <p className="font-display text-lg font-medium leading-snug text-ink">
+                  <p className="font-display text-base font-medium leading-snug text-ink sm:text-lg">
                     &ldquo;{second.quote}&rdquo;
                   </p>
                 </blockquote>
@@ -122,13 +117,13 @@ export default function Testimonials() {
               </figure>
             </Reveal>
 
-            <Reveal delay={140}>
+            <Reveal delay={60}>
               <figure className="flex h-full flex-col rounded-[18px] border border-sand-line bg-paper p-6 md:p-8">
                 <div className="mb-4">
                   <PlaceTag place={third.place} tone="light" />
                 </div>
                 <blockquote className="flex-1">
-                  <p className="font-display text-lg font-medium leading-snug text-ink">
+                  <p className="font-display text-base font-medium leading-snug text-ink sm:text-lg">
                     &ldquo;{third.quote}&rdquo;
                   </p>
                 </blockquote>
@@ -146,11 +141,11 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <Reveal delay={120}>
+        <Reveal delay={60}>
           <p className="text-meta mt-9 text-soft-ink/80">
-            Want yours here next?{" "}
+            {t.testimonials.footerPrompt}{" "}
             <a href="#enquire" className="link-trail text-ember-deep">
-              Start with a conversation
+              {t.testimonials.footerLink}
               <ArrowRight size={14} weight="bold" />
             </a>
           </p>

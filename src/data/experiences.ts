@@ -4,8 +4,10 @@
  * dropped in later without touching the components.
  */
 
+export type ExperienceId = "big-five" | "golden-hour" | "culture" | "custom";
+
 export type Experience = {
-  id: string;
+  id: ExperienceId;
   name: string;
   description: string;
   duration: string;
