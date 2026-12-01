@@ -152,12 +152,12 @@ export default function HowItWorks() {
   return (
     <section
       id="journey"
-      className="relative z-10 bg-parchment-deep pb-24 pt-12 shadow-[0_-28px_70px_-18px_oklch(14%_0.025_155/0.55)] md:py-20"
+      className="relative z-10 bg-parchment-deep pb-20 pt-12 shadow-[0_-28px_70px_-18px_oklch(14%_0.025_155/0.55)] md:py-20"
     >
       <div
         ref={runwayRef}
         data-testid="journey-runway"
-        className="container-x relative min-h-[175vh] lg:min-h-[195vh]"
+        className="container-x relative min-h-[160vh] lg:min-h-[180vh]"
       >
         <div
           ref={stickyRef}
@@ -261,7 +261,7 @@ export default function HowItWorks() {
                           >
                             {step.title}
                           </h3>
-                          <p className="mt-2.5 text-sm leading-relaxed text-soft-ink">
+                          <p className="mt-2.5 text-[15px] leading-relaxed text-soft-ink">
                             {step.copy}
                           </p>
                         </div>
@@ -320,7 +320,7 @@ export default function HowItWorks() {
                             )}
                           </div>
                           <p
-                            className={`mt-0.5 text-xs leading-snug text-soft-ink sm:text-sm ${
+                            className={`mt-0.5 text-sm leading-relaxed text-soft-ink ${
                               isActive ? "line-clamp-none" : "line-clamp-2"
                             }`}
                           >
@@ -338,7 +338,7 @@ export default function HowItWorks() {
           {/* Active step spotlight callout + action */}
           <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-sand-line pt-4 sm:mt-8 sm:flex-row sm:items-center sm:gap-4 sm:pt-6">
             <div key={active.number} className="detail-swap max-w-2xl" aria-live="polite">
-              <p className="font-display text-sm font-semibold text-ink sm:text-base">
+              <p className="font-display text-[15px] font-semibold leading-snug text-ink sm:text-base">
                 <span className="mr-2 text-ember-deep">{active.number}.</span>
                 {active.detail}
               </p>

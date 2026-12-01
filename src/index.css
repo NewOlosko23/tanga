@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Tangatanga Trails color system. Every neutral is tinted toward the forest-green hue. */
+  /* Tanga Trails color system. Every neutral is tinted toward the forest-green hue. */
   --color-ink: oklch(21% 0.025 155); /* #16261C */
   --color-ink-soft: oklch(26% 0.028 155);
   --color-parchment: oklch(96% 0.018 85); /* #F6F1E3 */
@@ -108,23 +108,23 @@
   }
 
   .text-body {
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.65;
   }
   @media (min-width: 768px) {
     .text-body {
-      font-size: 1rem;
+      font-size: 1.0625rem;
     }
   }
 
   .text-meta {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.55;
   }
   @media (min-width: 768px) {
     .text-meta {
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
     }
   }
 

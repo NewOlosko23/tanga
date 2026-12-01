@@ -6,7 +6,7 @@ import { toggleFaqId } from "../utils/faqToggle";
 import Reveal from "./Reveal";
 
 /**
- * Frequently Asked Questions grounded in Tangatanga Trails' custom safari planning
+ * Frequently Asked Questions grounded in Tanga Trails' custom safari planning
  * across Kenya: single-open accordion (240ms ease-out in, 180ms ease-in out),
  * sticky intro column, and restrained ~30ms row reveal stagger.
  */
@@ -22,7 +22,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faqs" className="relative overflow-x-clip bg-parchment-deep py-20 md:py-28">
+    <section id="faqs" className="relative overflow-x-clip bg-parchment-deep py-16 md:py-24">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-12">
         {/* Left column: stays anchored on desktop while the FAQ stack scrolls independently */}
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
@@ -137,7 +137,7 @@ export default function FaqSection() {
                     >
                       <div className="overflow-hidden">
                         <div className="px-5 pb-5 pl-[3.1rem] sm:px-6 sm:pb-6 sm:pl-[3.5rem]">
-                          <p className="text-body text-soft-ink">{item.answer}</p>
+                          <p className="text-body max-w-[62ch] text-soft-ink">{item.answer}</p>
                         </div>
                       </div>
                     </div>

@@ -152,6 +152,8 @@ export type TranslationBundle = {
     errorStatus: string;
     successStatus: string;
     openWhatsappDirectly: string;
+    experienceSelectedLabel: string;
+    clearExperienceAria: string;
     emailLink: string;
     mailSubjectPrefix: string;
     mailWebsiteFallback: string;
@@ -196,9 +198,9 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     site: {
       tagline:
         "Safari and wildlife travel across Kenya, planned around the traveler, one trip at a time.",
-      nameMeaningNote: "tangatanga: to wander.",
+      nameMeaningNote: "tanga: to wander.",
       defaultWhatsappMessage:
-        "Hello Tangatanga Trails, I would like to enquire about planning a safari.",
+        "Hello Tanga Trails, I would like to enquire about planning a safari.",
     },
     nav: {
       links: {
@@ -208,7 +210,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         about: "About",
       },
       planSafari: "Plan My Safari",
-      backToTopAria: "Tangatanga Trails, back to top",
+      backToTopAria: "Tanga Trails, back to top",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       drawerEyebrow: "Wander with us",
@@ -227,13 +229,13 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       primaryCta: "Plan My Safari",
       secondaryCta: "See Our Experiences",
       scrollCue: "Wander on",
-      scrollCueAria: "Scroll to the Tangatanga experience",
+      scrollCueAria: "Scroll to the Tanga Trails experience",
       imageAlt:
         "Elephants crossing golden savanna under a lone acacia tree at sunset in the Maasai Mara, Kenya.",
     },
     intro: {
       title: "Wild Kenya, planned around the traveler.",
-      p1: "Tangatanga Trails is a Kenya-based safari and wildlife travel operator. We plan game drives, golden-hour safaris, and cultural visits around your dates, your interests, and your pace, then look after the details so you can stay in the moment.",
+      p1: "Tanga Trails is a Kenya-based safari and wildlife travel operator. We plan game drives, golden-hour safaris, and cultural visits around your dates, your interests, and your pace, then look after the details so you can stay in the moment.",
       p2: "No fixed templates, no rush. Just the wild, arranged thoughtfully, one trip at a time.",
       facts: [
         { label: "Based in Kenya", note: "planned from the source" },
@@ -361,7 +363,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         },
         {
           title: "Direct Communication",
-          copy: "You talk to Tangatanga directly, from first question to final confirmation.",
+          copy: "You talk to Tanga Trails directly, from first question to final confirmation.",
         },
       ],
     },
@@ -415,7 +417,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     testimonials: {
       title: "Word from the road.",
-      subtitle: "Travelers who wandered with Tangatanga, in their own words.",
+      subtitle: "Travelers who wandered with Tanga Trails, in their own words.",
       footerPrompt: "Want yours here next?",
       footerLink: "Start with a conversation",
       items: [
@@ -448,7 +450,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     faqs: {
       title: "Questions from the trail.",
       subtitle:
-        "Everything you need to know about how Tangatanga Trails plans Kenyan safaris, from flexible dates to small-group game drives.",
+        "Everything you need to know about how Tanga Trails plans Kenyan safaris, from flexible dates to small-group game drives.",
       boxTitle: "Still wondering about a route?",
       boxCopy: "Ask us directly before filling anything out. Real people in Nairobi, zero pressure.",
       contactUs: "Contact Us",
@@ -457,7 +459,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       items: [
         {
           id: "planning-process",
-          question: "How does planning a safari with Tangatanga Trails work?",
+          question: "How does planning a safari with Tanga Trails work?",
           answer:
             "Every trip starts with a direct conversation rather than a fixed template. Share your preferred dates, destinations, group size, and interests through our enquiry form or straight on WhatsApp, and we structure options around your request so you can refine the route until it feels right.",
         },
@@ -543,12 +545,15 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       submitButton: "Send via WhatsApp",
       defaultStatus: "Opens WhatsApp (+254 701 969 194) with your details already filled in.",
       errorStatus: "Please check the highlighted fields above before sending.",
-      successStatus: "Opening WhatsApp (+254 701 969 194) with your full enquiry. Karibu!",
+      successStatus:
+        "Handing off to WhatsApp (+254 701 969 194) with your pre-filled enquiry. Review and tap Send inside WhatsApp to finish.",
       openWhatsappDirectly: "Open WhatsApp directly",
+      experienceSelectedLabel: "Focused experience",
+      clearExperienceAria: "Clear selected experience",
       emailLink: "Or email us instead",
       mailSubjectPrefix: "Safari enquiry from",
       mailWebsiteFallback: "the website",
-      compiledIntro: "Hello Tangatanga Trails,\n\nI would like to enquire about planning a trip.",
+      compiledIntro: "Hello Tanga Trails,\n\nI would like to enquire about planning a trip.",
       compiledName: "Name",
       compiledPhone: "Contact",
       compiledEmail: "Email",
@@ -569,8 +574,8 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       ctaAccent: "through",
       ctaSuffix: "?",
       ctaCopy:
-        "Send a message and the conversation starts there. No waiting on hold, no talking to strangers. Just you, Tangatanga, and the open road.",
-      whatsappButton: "WhatsApp Tangatanga Trails",
+        "Send a message and the conversation starts there. No waiting on hold, no talking to strangers. Just you, Tanga Trails, and the open road.",
+      whatsappButton: "WhatsApp Tanga Trails",
       planButton: "Plan My Safari",
       exploreHeading: "Explore",
       destinationsHeading: "Destinations",
@@ -581,7 +586,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     stickyWa: {
       planButton: "Plan My Safari",
-      whatsappAria: "Chat with Tangatanga Trails on WhatsApp",
+      whatsappAria: "Chat with Tanga Trails on WhatsApp",
     },
   },
 
@@ -589,9 +594,9 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     site: {
       tagline:
         "Safaris et voyages nature au Kenya, conçus autour du voyageur, un itinéraire à la fois.",
-      nameMeaningNote: "tangatanga : vagabonder.",
+      nameMeaningNote: "tanga : vagabonder.",
       defaultWhatsappMessage:
-        "Bonjour Tangatanga Trails, je souhaite me renseigner pour organiser un safari.",
+        "Bonjour Tanga Trails, je souhaite me renseigner pour organiser un safari.",
     },
     nav: {
       links: {
@@ -601,7 +606,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         about: "À propos",
       },
       planSafari: "Planifier mon safari",
-      backToTopAria: "Tangatanga Trails, retour en haut",
+      backToTopAria: "Tanga Trails, retour en haut",
       openMenu: "Ouvrir le menu",
       closeMenu: "Fermer le menu",
       drawerEyebrow: "Voyagez avec nous",
@@ -620,13 +625,13 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       primaryCta: "Planifier mon safari",
       secondaryCta: "Voir nos expériences",
       scrollCue: "Continuer",
-      scrollCueAria: "Descendre vers l'expérience Tangatanga",
+      scrollCueAria: "Descendre vers l'expérience Tanga Trails",
       imageAlt:
         "Éléphants traversant la savane dorée sous un acacia au coucher du soleil dans le Maasai Mara, au Kenya.",
     },
     intro: {
       title: "Le Kenya sauvage, pensé autour du voyageur.",
-      p1: "Tangatanga Trails est une agence de safari basée au Kenya. Nous organisons des safaris en 4x4, des sorties à l'heure dorée et des rencontres culturelles selon vos dates, vos envies et votre rythme, puis nous veillons à chaque détail.",
+      p1: "Tanga Trails est une agence de safari basée au Kenya. Nous organisons des safaris en 4x4, des sorties à l'heure dorée et des rencontres culturelles selon vos dates, vos envies et votre rythme, puis nous veillons à chaque détail.",
       p2: "Aucun modèle figé, aucune précipitation. Simplement la nature, préparée avec soin, un voyage à la fois.",
       facts: [
         { label: "Basés au Kenya", note: "planifié directement sur place" },
@@ -754,7 +759,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         },
         {
           title: "Contact direct",
-          copy: "Vous échangez directement avec Tangatanga, du premier message à la confirmation.",
+          copy: "Vous échangez directement avec Tanga Trails, du premier message à la confirmation.",
         },
       ],
     },
@@ -808,7 +813,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     testimonials: {
       title: "Échos de la piste.",
-      subtitle: "Des voyageurs partis avec Tangatanga, raconté avec leurs propres mots.",
+      subtitle: "Des voyageurs partis avec Tanga Trails, raconté avec leurs propres mots.",
       footerPrompt: "Envie de vivre le vôtre ?",
       footerLink: "Commencer par une discussion",
       items: [
@@ -841,7 +846,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     faqs: {
       title: "Questions sur la piste.",
       subtitle:
-        "Tout ce qu'il faut savoir sur la manière dont Tangatanga Trails conçoit vos safaris au Kenya.",
+        "Tout ce qu'il faut savoir sur la manière dont Tanga Trails conçoit vos safaris au Kenya.",
       boxTitle: "Une question sur un itinéraire ?",
       boxCopy: "Écrivez-nous avant même de remplir le formulaire. Une vraie équipe à Nairobi, sans pression.",
       contactUs: "Contactez-nous",
@@ -850,7 +855,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       items: [
         {
           id: "planning-process",
-          question: "Comment se déroule la préparation d'un safari avec Tangatanga Trails ?",
+          question: "Comment se déroule la préparation d'un safari avec Tanga Trails ?",
           answer:
             "Chaque voyage commence par une discussion directe plutôt que par un circuit tout fait. Partagez vos dates, envies et taille de groupe via le formulaire ou WhatsApp, et nous préparons des propositions sur mesure à affiner ensemble.",
         },
@@ -895,7 +900,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     enquiry: {
       title: "Votre safari commence par une conversation.",
       subtitle:
-        "Indiquez où vous souhaitez aller, quand et ce qui vous attire. Vos réponses ouvrent directement une discussion WhatsApp avec Tangatanga Trails.",
+        "Indiquez où vous souhaitez aller, quand et ce qui vous attire. Vos réponses ouvrent directement une discussion WhatsApp avec Tanga Trails.",
       skipTitle: "Vous préférez passer le formulaire ?",
       skipCopy: "Envoyez-nous un message ou appelez sans engagement. Vous parlez directement à notre équipe.",
       whatsappPrefix: "WhatsApp",
@@ -936,12 +941,15 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       submitButton: "Envoyer sur WhatsApp",
       defaultStatus: "Ouvre WhatsApp (+254 701 969 194) avec vos informations déjà pré-remplies.",
       errorStatus: "Merci de vérifier les champs indiqués ci-dessus avant l'envoi.",
-      successStatus: "Ouverture de WhatsApp (+254 701 969 194) avec votre demande complète. Karibu !",
+      successStatus:
+        "Transfert vers WhatsApp (+254 701 969 194) avec votre demande pré-remplie. Appuyez sur Envoyer dans WhatsApp pour finaliser.",
       openWhatsappDirectly: "Ouvrir WhatsApp directement",
+      experienceSelectedLabel: "Expérience choisie",
+      clearExperienceAria: "Effacer l'expérience choisie",
       emailLink: "Ou envoyez-nous un e-mail",
       mailSubjectPrefix: "Demande de safari de",
       mailWebsiteFallback: "le site web",
-      compiledIntro: "Bonjour Tangatanga Trails,\n\nJe souhaite me renseigner pour organiser un voyage.",
+      compiledIntro: "Bonjour Tanga Trails,\n\nJe souhaite me renseigner pour organiser un voyage.",
       compiledName: "Nom",
       compiledPhone: "Contact",
       compiledEmail: "E-mail",
@@ -962,8 +970,8 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       ctaAccent: "discuter",
       ctaSuffix: " ?",
       ctaCopy:
-        "Envoyez un message et la conversation commence là. Pas d'attente ni d'intermédiaires. Juste vous, Tangatanga et la route ouverte.",
-      whatsappButton: "WhatsApp Tangatanga Trails",
+        "Envoyez un message et la conversation commence là. Pas d'attente ni d'intermédiaires. Juste vous, Tanga Trails et la route ouverte.",
+      whatsappButton: "WhatsApp Tanga Trails",
       planButton: "Planifier mon safari",
       exploreHeading: "Explorer",
       destinationsHeading: "Destinations",
@@ -974,7 +982,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     stickyWa: {
       planButton: "Planifier mon safari",
-      whatsappAria: "Discuter avec Tangatanga Trails sur WhatsApp",
+      whatsappAria: "Discuter avec Tanga Trails sur WhatsApp",
     },
   },
 
@@ -982,9 +990,9 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     site: {
       tagline:
         "Safari na utalii wa wanyamapori kote Kenya, ukipangwa kulingana na msafiri, safari moja baada ya nyingine.",
-      nameMeaningNote: "tangatanga: kutembea na kuzuru.",
+      nameMeaningNote: "tanga: kutembea na kuzuru.",
       defaultWhatsappMessage:
-        "Hujambo Tangatanga Trails, ningependa kuuliza kuhusu kupanga safari.",
+        "Hujambo Tanga Trails, ningependa kuuliza kuhusu kupanga safari.",
     },
     nav: {
       links: {
@@ -994,7 +1002,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         about: "Kuhusu",
       },
       planSafari: "Panga Safari Yangu",
-      backToTopAria: "Tangatanga Trails, rudi juu",
+      backToTopAria: "Tanga Trails, rudi juu",
       openMenu: "Fungua menyu",
       closeMenu: "Funga menyu",
       drawerEyebrow: "Tembea nasi",
@@ -1013,13 +1021,13 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       primaryCta: "Panga Safari Yangu",
       secondaryCta: "Tazama Safari Zetu",
       scrollCue: "Endelea",
-      scrollCueAria: "Shuka chini kuona uzoefu wa Tangatanga",
+      scrollCueAria: "Shuka chini kuona uzoefu wa Tanga Trails",
       imageAlt:
         "Tembo wakivuka savana ya dhahabu chini ya mti wa mgunga wakati wa machweo katika Maasai Mara, Kenya.",
     },
     intro: {
       title: "Kenya ya porini, iliyopangwa kulingana na msafiri.",
-      p1: "Tangatanga Trails ni kampuni ya safari yenye makao yake Kenya. Tunapanga ziara za wanyamapori, safari za alfajiri na machweo, na ziara za kitamaduni kulingana na tarehe zako, mapendeleo yako, na mwendo wako.",
+      p1: "Tanga Trails ni kampuni ya safari yenye makao yake Kenya. Tunapanga ziara za wanyamapori, safari za alfajiri na machweo, na ziara za kitamaduni kulingana na tarehe zako, mapendeleo yako, na mwendo wako.",
       p2: "Hakuna ratiba za kulazimishwa wala haraka. Ni uhalisia wa porini uliopangwa kwa uangalifu.",
       facts: [
         { label: "Makao yake Kenya", note: "tunapanga moja kwa moja kutoka hapa" },
@@ -1147,7 +1155,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         },
         {
           title: "Mawasiliano ya Moja kwa Moja",
-          copy: "Unazungumza na Tangatanga moja kwa moja kuanzia swali la kwanza hadi uthibitisho.",
+          copy: "Unazungumza na Tanga Trails moja kwa moja kuanzia swali la kwanza hadi uthibitisho.",
         },
       ],
     },
@@ -1201,7 +1209,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     testimonials: {
       title: "Maneno kutoka barabarani.",
-      subtitle: "Wasafiri waliotembea na Tangatanga, kwa maneno yao wenyewe.",
+      subtitle: "Wasafiri waliotembea na Tanga Trails, kwa maneno yao wenyewe.",
       footerPrompt: "Ungependa ya kwako iwe hapa?",
       footerLink: "Anza na mazungumzo",
       items: [
@@ -1234,7 +1242,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     faqs: {
       title: "Maswali kutoka njiani.",
       subtitle:
-        "Kila unachohitaji kujua kuhusu jinsi Tangatanga Trails inavyopanga safari za Kenya.",
+        "Kila unachohitaji kujua kuhusu jinsi Tanga Trails inavyopanga safari za Kenya.",
       boxTitle: "Bado unajiuliza kuhusu njia?",
       boxCopy: "Tuulize moja kwa moja kabla ya kujaza fomu. Watu halisi Nairobi, bila shinikizo.",
       contactUs: "Wasiliana Nasi",
@@ -1243,7 +1251,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       items: [
         {
           id: "planning-process",
-          question: "Kupanga safari na Tangatanga Trails hufanyikaje?",
+          question: "Kupanga safari na Tanga Trails hufanyikaje?",
           answer:
             "Kila safari huanza kwa mazungumzo ya moja kwa moja badala ya ratiba za kulazimishwa. Shiriki tarehe zako, maeneo, ukubwa wa kundi, na mapendeleo kupitia fomu au WhatsApp, nasi tutatayarisha machaguo unayoweza kurekebisha.",
         },
@@ -1329,12 +1337,15 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       submitButton: "Tuma kupitia WhatsApp",
       defaultStatus: "Inafungua WhatsApp (+254 701 969 194) ikiwa na maelezo yako tayari.",
       errorStatus: "Tafadhali kagua sehemu zilizoangaziwa hapo juu kabla ya kutuma.",
-      successStatus: "WhatsApp (+254 701 969 194) inafunguka ikiwa na ombi lako kamili. Karibu!",
+      successStatus:
+        "Inahamishiwa kwenye WhatsApp (+254 701 969 194) ikiwa na maelezo yako tayari. Bonyeza Tuma ndani ya WhatsApp kukamilisha.",
       openWhatsappDirectly: "Fungua WhatsApp moja kwa moja",
+      experienceSelectedLabel: "Uzoefu uliochaguliwa",
+      clearExperienceAria: "Futa uzoefu uliochaguliwa",
       emailLink: "Au tutumie barua pepe",
       mailSubjectPrefix: "Ombi la safari kutoka kwa",
       mailWebsiteFallback: "tovuti",
-      compiledIntro: "Hujambo Tangatanga Trails,\n\nNingependa kuuliza kuhusu kupanga safari.",
+      compiledIntro: "Hujambo Tanga Trails,\n\nNingependa kuuliza kuhusu kupanga safari.",
       compiledName: "Jina",
       compiledPhone: "Mawasiliano",
       compiledEmail: "Barua pepe",
@@ -1355,8 +1366,8 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       ctaAccent: "tuzungumze",
       ctaSuffix: "?",
       ctaCopy:
-        "Tuma ujumbe na mazungumzo yanaanzia hapo. Hakuna kusubiri kwenye laini. Ni wewe, Tangatanga, na barabara wazi.",
-      whatsappButton: "WhatsApp Tangatanga Trails",
+        "Tuma ujumbe na mazungumzo yanaanzia hapo. Hakuna kusubiri kwenye laini. Ni wewe, Tanga Trails, na barabara wazi.",
+      whatsappButton: "WhatsApp Tanga Trails",
       planButton: "Panga Safari Yangu",
       exploreHeading: "Chunguza",
       destinationsHeading: "Maeneo",
@@ -1367,7 +1378,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     stickyWa: {
       planButton: "Panga Safari Yangu",
-      whatsappAria: "Zungumza na Tangatanga Trails kwenye WhatsApp",
+      whatsappAria: "Zungumza na Tanga Trails kwenye WhatsApp",
     },
   },
 
@@ -1375,9 +1386,9 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     site: {
       tagline:
         "Safaris und Wildtierreisen durch Kenia, rund um den Reisenden geplant, Reise für Reise.",
-      nameMeaningNote: "tangatanga: umherstreifen.",
+      nameMeaningNote: "tanga: umherstreifen.",
       defaultWhatsappMessage:
-        "Hallo Tangatanga Trails, ich möchte eine Safari in Kenia anfragen.",
+        "Hallo Tanga Trails, ich möchte eine Safari in Kenia anfragen.",
     },
     nav: {
       links: {
@@ -1387,7 +1398,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         about: "Über uns",
       },
       planSafari: "Safari planen",
-      backToTopAria: "Tangatanga Trails, nach oben",
+      backToTopAria: "Tanga Trails, nach oben",
       openMenu: "Menü öffnen",
       closeMenu: "Menü schließen",
       drawerEyebrow: "Mit uns unterwegs",
@@ -1406,13 +1417,13 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       primaryCta: "Safari planen",
       secondaryCta: "Unsere Erlebnisse",
       scrollCue: "Weiter",
-      scrollCueAria: "Zum Tangatanga-Erlebnis scrollen",
+      scrollCueAria: "Zum Tanga-Trails-Erlebnis scrollen",
       imageAlt:
         "Elefanten ziehen bei Sonnenuntergang unter einer einzelnen Akazie durch die goldene Savanne der Maasai Mara.",
     },
     intro: {
       title: "Wildes Kenia, rund um Sie geplant.",
-      p1: "Tangatanga Trails ist ein Safari-Anbieter mit Sitz in Kenia. Wir planen Pirschfahrten, Safaris im goldenen Licht und kulturelle Begegnungen nach Ihren Reisedaten, Interessen und Ihrem Tempo.",
+      p1: "Tanga Trails ist ein Safari-Anbieter mit Sitz in Kenia. Wir planen Pirschfahrten, Safaris im goldenen Licht und kulturelle Begegnungen nach Ihren Reisedaten, Interessen und Ihrem Tempo.",
       p2: "Keine starren Schablonen, keine Eile. Einfach die Wildnis, durchdacht arrangiert.",
       facts: [
         { label: "Vor Ort in Kenia", note: "direkt an der Quelle geplant" },
@@ -1540,7 +1551,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         },
         {
           title: "Direkter Kontakt",
-          copy: "Sie sprechen direkt mit Tangatanga – von der ersten Frage bis zur Bestätigung.",
+          copy: "Sie sprechen direkt mit Tanga Trails – von der ersten Frage bis zur Bestätigung.",
         },
       ],
     },
@@ -1594,7 +1605,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     testimonials: {
       title: "Stimmen von unterwegs.",
-      subtitle: "Reisende, die mit Tangatanga unterwegs waren, in ihren eigenen Worten.",
+      subtitle: "Reisende, die mit Tanga Trails unterwegs waren, in ihren eigenen Worten.",
       footerPrompt: "Soll Ihre Geschichte die nächste sein?",
       footerLink: "Gespräch beginnen",
       items: [
@@ -1636,7 +1647,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       items: [
         {
           id: "planning-process",
-          question: "Wie läuft die Safari-Planung mit Tangatanga Trails ab?",
+          question: "Wie läuft die Safari-Planung mit Tanga Trails ab?",
           answer:
             "Jede Reise beginnt mit einem direkten Gespräch statt mit einer festen Vorlage. Teilen Sie Wunschdaten, Ziele, Gruppengröße und Interessen über das Formular oder direkt per WhatsApp, und wir entwerfen passende Optionen.",
         },
@@ -1722,12 +1733,15 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       submitButton: "Per WhatsApp senden",
       defaultStatus: "Öffnet WhatsApp (+254 701 969 194) mit Ihren bereits ausgefüllten Angaben.",
       errorStatus: "Bitte prüfen Sie die markierten Felder oben vor dem Absenden.",
-      successStatus: "WhatsApp (+254 701 969 194) wird mit Ihrer vollständigen Anfrage geöffnet. Karibu!",
+      successStatus:
+        "Weiterleitung zu WhatsApp (+254 701 969 194) mit Ihren vorausgefüllten Angaben. Tippen Sie dort auf Senden, um abzuschließen.",
       openWhatsappDirectly: "WhatsApp direkt öffnen",
+      experienceSelectedLabel: "Gewähltes Erlebnis",
+      clearExperienceAria: "Gewähltes Erlebnis entfernen",
       emailLink: "Oder lieber per E-Mail",
       mailSubjectPrefix: "Safari-Anfrage von",
       mailWebsiteFallback: "der Website",
-      compiledIntro: "Hallo Tangatanga Trails,\n\nich möchte eine Reise in Kenia anfragen.",
+      compiledIntro: "Hallo Tanga Trails,\n\nich möchte eine Reise in Kenia anfragen.",
       compiledName: "Name",
       compiledPhone: "Kontakt",
       compiledEmail: "E-Mail",
@@ -1748,8 +1762,8 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       ctaAccent: "besprechen",
       ctaSuffix: "?",
       ctaCopy:
-        "Schicken Sie uns eine Nachricht und das Gespräch beginnt sofort. Keine Warteschleife. Nur Sie, Tangatanga und die weite Straße.",
-      whatsappButton: "WhatsApp Tangatanga Trails",
+        "Schicken Sie uns eine Nachricht und das Gespräch beginnt sofort. Keine Warteschleife. Nur Sie, Tanga Trails und die weite Straße.",
+      whatsappButton: "WhatsApp Tanga Trails",
       planButton: "Safari planen",
       exploreHeading: "Entdecken",
       destinationsHeading: "Reiseziele",
@@ -1760,7 +1774,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     stickyWa: {
       planButton: "Safari planen",
-      whatsappAria: "Mit Tangatanga Trails auf WhatsApp chatten",
+      whatsappAria: "Mit Tanga Trails auf WhatsApp chatten",
     },
   },
 
@@ -1768,9 +1782,9 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     site: {
       tagline:
         "Safaris y viajes de naturaleza por Kenia, diseñados en torno al viajero, un viaje a la vez.",
-      nameMeaningNote: "tangatanga: deambular.",
+      nameMeaningNote: "tanga: deambular.",
       defaultWhatsappMessage:
-        "Hola Tangatanga Trails, me gustaría consultar para planificar un safari.",
+        "Hola Tanga Trails, me gustaría consultar para planificar un safari.",
     },
     nav: {
       links: {
@@ -1780,7 +1794,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         about: "Nosotros",
       },
       planSafari: "Planificar mi safari",
-      backToTopAria: "Tangatanga Trails, volver arriba",
+      backToTopAria: "Tanga Trails, volver arriba",
       openMenu: "Abrir menú",
       closeMenu: "Cerrar menú",
       drawerEyebrow: "Viaja con nosotros",
@@ -1799,13 +1813,13 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       primaryCta: "Planificar mi safari",
       secondaryCta: "Ver experiencias",
       scrollCue: "Seguir",
-      scrollCueAria: "Bajar a la experiencia Tangatanga",
+      scrollCueAria: "Bajar a la experiencia Tanga Trails",
       imageAlt:
         "Elefantes cruzando la sabana dorada bajo una acacia al atardecer en Maasai Mara, Kenia.",
     },
     intro: {
       title: "La Kenia salvaje, pensada en torno al viajero.",
-      p1: "Tangatanga Trails es un operador de safaris con base en Kenia. Planificamos recorridos en 4x4, salidas al amanecer y atardecer y visitas culturales según tus fechas, intereses y ritmo, cuidando cada detalle.",
+      p1: "Tanga Trails es un operador de safaris con base en Kenia. Planificamos recorridos en 4x4, salidas al amanecer y atardecer y visitas culturales según tus fechas, intereses y ritmo, cuidando cada detalle.",
       p2: "Sin plantillas fijas ni prisas. Solo naturaleza, organizada con cuidado, viaje a viaje.",
       facts: [
         { label: "Con base en Kenia", note: "planificado directamente desde origen" },
@@ -1933,7 +1947,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
         },
         {
           title: "Trato directo",
-          copy: "Hablas directamente con Tangatanga, desde la primera duda hasta la confirmación final.",
+          copy: "Hablas directamente con Tanga Trails, desde la primera duda hasta la confirmación final.",
         },
       ],
     },
@@ -1987,7 +2001,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     testimonials: {
       title: "Voces del camino.",
-      subtitle: "Viajeros que exploraron con Tangatanga, contado con sus propias palabras.",
+      subtitle: "Viajeros que exploraron con Tanga Trails, contado con sus propias palabras.",
       footerPrompt: "¿Quieres vivir el tuyo?",
       footerLink: "Empezar una conversación",
       items: [
@@ -2020,7 +2034,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     faqs: {
       title: "Preguntas del camino.",
       subtitle:
-        "Todo lo que necesitas saber sobre cómo Tangatanga Trails organiza safaris en Kenia, desde fechas flexibles hasta grupos pequeños.",
+        "Todo lo que necesitas saber sobre cómo Tanga Trails organiza safaris en Kenia, desde fechas flexibles hasta grupos pequeños.",
       boxTitle: "¿Aún tienes dudas sobre una ruta?",
       boxCopy: "Pregúntanos directamente antes de llenar nada. Personas reales en Nairobi, sin presión.",
       contactUs: "Contáctanos",
@@ -2029,7 +2043,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       items: [
         {
           id: "planning-process",
-          question: "¿Cómo funciona la planificación de un safari con Tangatanga Trails?",
+          question: "¿Cómo funciona la planificación de un safari con Tanga Trails?",
           answer:
             "Cada viaje empieza con una conversación directa en lugar de un paquete cerrado. Comparte tus fechas, destinos, grupo e intereses mediante el formulario o por WhatsApp y diseñamos opciones a tu medida.",
         },
@@ -2115,12 +2129,15 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       submitButton: "Enviar por WhatsApp",
       defaultStatus: "Abre WhatsApp (+254 701 969 194) con tus datos ya rellenados.",
       errorStatus: "Por favor revisa los campos señalados arriba antes de enviar.",
-      successStatus: "Abriendo WhatsApp (+254 701 969 194) con tu consulta completa. ¡Karibu!",
+      successStatus:
+        "Abriendo WhatsApp (+254 701 969 194) con tu consulta rellenada. Pulsa Enviar dentro de WhatsApp para completarla.",
       openWhatsappDirectly: "Abrir WhatsApp directamente",
+      experienceSelectedLabel: "Experiencia elegida",
+      clearExperienceAria: "Quitar experiencia elegida",
       emailLink: "O escríbenos por correo",
       mailSubjectPrefix: "Consulta de safari de",
       mailWebsiteFallback: "la web",
-      compiledIntro: "Hola Tangatanga Trails,\n\nMe gustaría consultar para planificar un viaje.",
+      compiledIntro: "Hola Tanga Trails,\n\nMe gustaría consultar para planificar un viaje.",
       compiledName: "Nombre",
       compiledPhone: "Contacto",
       compiledEmail: "Correo electrónico",
@@ -2141,8 +2158,8 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       ctaAccent: "conversarlo",
       ctaSuffix: "?",
       ctaCopy:
-        "Envía un mensaje y la conversación empieza ahí. Sin esperas ni intermediarios. Solo tú, Tangatanga y la ruta abierta.",
-      whatsappButton: "WhatsApp Tangatanga Trails",
+        "Envía un mensaje y la conversación empieza ahí. Sin esperas ni intermediarios. Solo tú, Tanga Trails y la ruta abierta.",
+      whatsappButton: "WhatsApp Tanga Trails",
       planButton: "Planificar mi safari",
       exploreHeading: "Explorar",
       destinationsHeading: "Destinos",
@@ -2153,7 +2170,7 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
     },
     stickyWa: {
       planButton: "Planificar mi safari",
-      whatsappAria: "Chatear con Tangatanga Trails en WhatsApp",
+      whatsappAria: "Chatear con Tanga Trails en WhatsApp",
     },
   },
 };

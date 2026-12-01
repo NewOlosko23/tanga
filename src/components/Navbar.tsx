@@ -129,7 +129,7 @@ export default function Navbar() {
             className="press-item shrink-0 font-display text-lg font-bold leading-none tracking-tight text-parchment"
             aria-label={t.nav.backToTopAria}
           >
-            Tangatanga<span className="ml-1.5 text-ember">Trails</span>
+            Tanga<span className="ml-1.5 text-ember">Trails</span>
           </a>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
@@ -281,7 +281,7 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between">
           <span className="font-display text-lg font-bold tracking-tight text-parchment">
-            Tangatanga<span className="ml-1.5 text-ember">Trails</span>
+            Tanga<span className="ml-1.5 text-ember">Trails</span>
           </span>
           <button
             type="button"

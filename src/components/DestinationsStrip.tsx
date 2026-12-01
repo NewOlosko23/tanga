@@ -194,7 +194,7 @@ export default function DestinationsStrip({ selected, onSelect }: DestinationsSt
   };
 
   return (
-    <section id="destinations" className="relative bg-parchment py-16 md:py-24">
+    <section id="destinations" className="relative bg-parchment pb-6 pt-16 md:pb-8 md:pt-24">
       {/* Heading scrolls normally so the user reads the title before selection switching starts */}
       <div className="container-x mb-10 md:mb-14">
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
@@ -216,7 +216,7 @@ export default function DestinationsStrip({ selected, onSelect }: DestinationsSt
       <div
         ref={runwayRef}
         data-testid="destinations-runway"
-        className="container-x relative min-h-[250vh] lg:min-h-[320vh]"
+        className="container-x relative min-h-[220vh] lg:min-h-[290vh]"
       >
         <div
           ref={stickyRef}
@@ -357,7 +357,6 @@ export default function DestinationsStrip({ selected, onSelect }: DestinationsSt
                 {destinations.map((d, i) => {
                   const isActive = i === activeIndex;
                   const localized = t.destinationsSection.items[d.id];
-                  const isAdjacent = Math.abs(i - activeIndex) <= 1;
                   return (
                     <SafariImage
                       key={d.id}
@@ -366,7 +365,7 @@ export default function DestinationsStrip({ selected, onSelect }: DestinationsSt
                       aria-hidden={!isActive || undefined}
                       disableLoadFade
                       surface="dark"
-                      loading={isAdjacent ? "eager" : "lazy"}
+                      loading="eager"
                       className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[240ms] ease-out ${
                         isActive ? "opacity-100" : "pointer-events-none opacity-0"
                       }`}
@@ -413,7 +412,7 @@ export default function DestinationsStrip({ selected, onSelect }: DestinationsSt
                     </h3>
                     <p
                       data-testid="active-destination-description"
-                      className="mt-1.5 max-w-md text-xs leading-relaxed text-parchment/85 line-clamp-2 sm:text-sm sm:line-clamp-none"
+                      className="mt-1.5 max-w-md text-sm leading-relaxed text-parchment/90 line-clamp-3 sm:text-[15px] sm:line-clamp-none"
                     >
                       {activeLocalized.description}
                     </p>

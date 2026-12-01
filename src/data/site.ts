@@ -1,11 +1,11 @@
 /**
- * Central site configuration for Tangatanga Trails.
+ * Central site configuration for Tanga Trails.
  * Verified contact and address details live here as the single source of truth.
  */
 
 export const site = {
-  name: "Tangatanga Trails",
-  /** "Tangatanga" means "to wander" in Swahili. */
+  name: "Tanga Trails",
+  /** "Tanga" means "to wander / roam" in Swahili. */
   nameMeaning: "to wander",
   tagline:
     "Personalised safari and wildlife travel across Kenya, planned around the traveler, one trip at a time.",
@@ -15,7 +15,7 @@ export const site = {
   whatsappDisplay: "+254 701 969 194",
   telHref: "tel:+254701969194",
 
-  /** Existing inbox configured on site; confirm mailbox routing before launch. */
+  /** Pre-existing email configured on site; confirm mailbox routing for Tanga Trails before launch. */
   email: "hello@tangatangatrails.co.ke",
 
   address: "Avenue Building, Floor 3, Ngong Road, Nairobi, Kenya.",

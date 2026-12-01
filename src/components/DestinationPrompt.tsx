@@ -12,7 +12,7 @@ export default function DestinationPrompt() {
   return (
     <section
       aria-labelledby="destination-cta-heading"
-      className="relative bg-parchment pb-8 pt-2 md:pb-12"
+      className="relative bg-parchment py-6 md:py-8"
     >
       <div className="container-x">
         <Reveal>

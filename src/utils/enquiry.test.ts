@@ -52,7 +52,7 @@ test("validateEnquiryFields accepts valid international phone, optional blank em
 test("formatWhatsappEnquiry includes all enquiry details in structured handoff", () => {
   const message = formatWhatsappEnquiry(
     {
-      intro: "Hello Tangatanga Trails,\n\nI would like to enquire about planning a trip.",
+      intro: "Hello Tanga Trails,\n\nI would like to enquire about planning a trip.",
       name: "Name",
       contact: "Contact",
       email: "Email",

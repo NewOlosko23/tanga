@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
+import type { ExperienceId } from "./data/experiences";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import TrailThread from "./components/TrailThread";
@@ -24,17 +25,33 @@ function prefersReducedMotion() {
 }
 
 /**
- * Tangatanga Trails: DISCOVER -> EXPLORE -> TRUST -> ENQUIRE.
+ * Tanga Trails: DISCOVER -> EXPLORE -> TRUST -> ENQUIRE.
  * A static single-page site; the enquiry compiles into a wa.me link.
  */
 function AppContent() {
   const [presetDestination, setPresetDestination] = useState("");
+  const [presetExperience, setPresetExperience] = useState<ExperienceId | "">("");
 
-  const chooseDestination = useCallback((destinationId: string) => {
-    setPresetDestination(destinationId);
+  const scrollToEnquire = useCallback(() => {
     const target = document.getElementById("enquire");
     target?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, []);
+
+  const chooseDestination = useCallback(
+    (destinationId: string) => {
+      setPresetDestination(destinationId);
+      scrollToEnquire();
+    },
+    [scrollToEnquire]
+  );
+
+  const chooseExperience = useCallback(
+    (experienceId: ExperienceId) => {
+      setPresetExperience(experienceId);
+      scrollToEnquire();
+    },
+    [scrollToEnquire]
+  );
 
   return (
     <div className="relative overflow-x-clip bg-parchment text-ink">
@@ -44,18 +61,22 @@ function AppContent() {
       <main>
         <Hero />
         <Introduction />
-        <ExperiencesSection />
+        <ExperiencesSection onSelectExperience={chooseExperience} />
         <DestinationsStrip selected={presetDestination} onSelect={chooseDestination} />
         <DestinationPrompt />
         <WhyTangatanga />
         <div className="relative">
           <StorySection />
-          <div data-story-dwell className="h-[42dvh] min-h-[260px]" aria-hidden="true" />
+          <div data-story-dwell className="h-[38dvh] min-h-[220px]" aria-hidden="true" />
           <HowItWorks />
         </div>
         <Testimonials />
         <FaqSection />
-        <EnquiryForm presetDestination={presetDestination} />
+        <EnquiryForm
+          presetDestination={presetDestination}
+          presetExperience={presetExperience}
+          onClearPresetExperience={() => setPresetExperience("")}
+        />
       </main>
 
       <Footer onChooseDestination={chooseDestination} />

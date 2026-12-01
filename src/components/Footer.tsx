@@ -52,14 +52,14 @@ export default function Footer({ onChooseDestination }: FooterProps) {
 
       <div className="relative">
         {/* Closing CTA band */}
-        <div className="container-x flex flex-col gap-10 pb-16 pt-20 md:flex-row md:items-center md:justify-between md:pb-20 md:pt-24">
+        <div className="container-x flex flex-col gap-10 pb-14 pt-16 md:flex-row md:items-center md:justify-between md:py-20">
           <div className="max-w-xl">
             <h2 className="text-display">
               {t.footer.ctaPrefix}
               <span className="text-ember">{t.footer.ctaAccent}</span>
               {t.footer.ctaSuffix}
             </h2>
-            <p className="text-body mt-5 text-parchment/80">{t.footer.ctaCopy}</p>
+            <p className="text-body mt-5 text-parchment/85">{t.footer.ctaCopy}</p>
           </div>
           <div className="flex shrink-0 items-center">
             <a href="#enquire" className="btn btn-ember px-7 py-3.5 text-base">
@@ -78,9 +78,9 @@ export default function Footer({ onChooseDestination }: FooterProps) {
         <div className="container-x grid gap-12 pb-10 pt-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <p className="font-display text-xl font-bold tracking-tight">
-              Tangatanga<span className="ml-1.5 text-ember">Trails</span>
+              Tanga<span className="ml-1.5 text-ember">Trails</span>
             </p>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-parchment/70">
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-parchment/80">
               {t.site.tagline}
             </p>
             <p className="font-hand mt-6 text-ember/90">{t.site.nameMeaningNote}</p>
@@ -123,7 +123,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="text-sm text-parchment/75 transition-colors duration-200 ease-out hover:text-ember"
+                    className="text-[15px] text-parchment/80 transition-colors duration-200 ease-out hover:text-ember"
                   >
                     {l.label}
                   </a>
@@ -132,7 +132,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
               <li>
                 <a
                   href="#enquire"
-                  className="text-sm text-parchment/75 transition-colors duration-200 ease-out hover:text-ember"
+                  className="text-[15px] text-parchment/80 transition-colors duration-200 ease-out hover:text-ember"
                 >
                   {t.nav.planSafari}
                 </a>
@@ -148,7 +148,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onChooseDestination(d.id)}
-                    className="press-item text-left text-sm text-parchment/75 hover:text-ember"
+                    className="press-item text-left text-[15px] text-parchment/80 hover:text-ember"
                   >
                     {t.destinationsSection.items[d.id].name}
                   </button>
@@ -159,7 +159,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
 
           <div>
             <p className="eyebrow text-moss">{t.footer.contactHeading}</p>
-            <ul className="mt-5 space-y-3.5 text-sm text-parchment/75">
+            <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-parchment/80">
               <li>
                 <a
                   href={whatsappUrl(t.site.defaultWhatsappMessage)}
@@ -194,7 +194,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPinLine size={16} weight="bold" className="mt-0.5 shrink-0 text-moss" />
+                <MapPinLine size={16} weight="bold" className="mt-1 shrink-0 text-moss" />
                 <span>{site.address}</span>
               </li>
             </ul>
@@ -202,7 +202,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
         </div>
 
         <div className="container-x flex flex-col gap-4 border-t border-parchment/10 pb-28 pt-7 sm:flex-row sm:items-center sm:justify-between md:pb-10">
-          <p className="text-meta text-parchment/50">
+          <p className="text-meta text-parchment/70">
             © 2026 {site.name}. {t.footer.copyrightSuffix}
           </p>
           <div className="flex items-center gap-6">
@@ -210,7 +210,7 @@ export default function Footer({ onChooseDestination }: FooterProps) {
             <a
               href="/"
               onClick={scrollToCleanHome}
-              className="link-trail text-meta text-parchment/70 hover:text-ember"
+              className="link-trail text-meta text-parchment/80 hover:text-ember"
             >
               {t.footer.backToTop}
             </a>

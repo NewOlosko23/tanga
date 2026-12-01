@@ -7,7 +7,7 @@ export type FaqItem = {
 export const faqs: FaqItem[] = [
   {
     id: "planning-process",
-    question: "How does planning a safari with Tangatanga Trails work?",
+    question: "How does planning a safari with Tanga Trails work?",
     answer:
       "Every trip starts with a direct conversation rather than a fixed template. Share your preferred dates, destinations, group size, and interests through our enquiry form or straight on WhatsApp, and we structure options around your request so you can refine the route until it feels right.",
   },
@@ -39,7 +39,7 @@ export const faqs: FaqItem[] = [
     id: "who-you-talk-to",
     question: "Who will I be speaking with when I send an enquiry?",
     answer:
-      "You talk directly to the Tangatanga Trails team in Nairobi, Kenya—the same people who actually plan and run your safari on the ground. There are no call centers or automated handoffs, and you can reach us over WhatsApp or email at hello@tangatangatrails.co.ke.",
+      "You talk directly to the Tanga Trails team at Avenue Building, Floor 3, Ngong Road, Nairobi, Kenya—the same people who plan and run your safari on the ground. Reach us on WhatsApp or call +254 701 969 194, or email hello@tangatangatrails.co.ke.",
   },
   {
     id: "special-requests",

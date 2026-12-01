@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
-import type { Experience } from "../data/experiences";
+import type { Experience, ExperienceId } from "../data/experiences";
 import SafariImage from "./SafariImage";
 
 type ExperienceCardProps = {
@@ -10,6 +10,7 @@ type ExperienceCardProps = {
   tall?: boolean;
   /** Wide horizontal card (image left, copy right). */
   wide?: boolean;
+  onSelect?: (experienceId: ExperienceId) => void;
 };
 
 export default function ExperienceCard({
@@ -17,6 +18,7 @@ export default function ExperienceCard({
   index,
   tall = false,
   wide = false,
+  onSelect,
 }: ExperienceCardProps) {
   const { t } = useLanguage();
   const localized = t.experiencesSection.items[experience.id];
@@ -24,9 +26,15 @@ export default function ExperienceCard({
   return (
     <a
       href="#enquire"
-      className={`img-zoom group relative flex h-full overflow-hidden rounded-[18px] bg-ink ${
+      data-testid={`experience-card-${experience.id}`}
+      onClick={(e) => {
+        if (!onSelect) return;
+        e.preventDefault();
+        onSelect(experience.id);
+      }}
+      className={`img-zoom press-item group relative flex h-full overflow-hidden rounded-[18px] bg-ink ${
         wide ? "flex-col md:flex-row" : "flex-col"
-      } ${tall ? "min-h-[26rem] lg:min-h-0" : wide ? "" : "min-h-[22rem] lg:min-h-0"}`}
+      } ${tall ? "min-h-[25rem] lg:min-h-0" : wide ? "" : "min-h-[21rem] lg:min-h-0"}`}
       aria-label={`${localized.name}. ${t.experiencesSection.cardAriaSuffix}`}
     >
       {/* Photograph */}
@@ -49,7 +57,7 @@ export default function ExperienceCard({
         />
         {!wide && (
           <div
-            className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/5"
+            className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/38 to-ink/10"
             aria-hidden="true"
           />
         )}
@@ -66,8 +74,8 @@ export default function ExperienceCard({
         }
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className={`text-meta mb-2.5 ${wide ? "text-moss" : "text-parchment/75"}`}>
+          <div className="min-w-0">
+            <p className={`text-meta mb-2 ${wide ? "text-moss" : "text-parchment/80"}`}>
               {wide
                 ? `${String(index + 1).padStart(2, "0")} · ${localized.duration}`
                 : `${String(index + 1).padStart(2, "0")} / 04`}
@@ -78,15 +86,15 @@ export default function ExperienceCard({
                   ? "text-2xl text-parchment md:text-3xl"
                   : wide
                     ? "text-h2 text-ink"
-                    : "text-h3 text-parchment md:text-xl"
+                    : "text-xl text-parchment md:text-2xl"
               }`}
             >
               {localized.name}
             </h3>
             <p
-              className={`mt-2.5 max-w-md text-sm leading-relaxed ${
-                wide ? "text-soft-ink" : "text-parchment/85"
-              } ${tall || wide ? "" : "line-clamp-2 md:line-clamp-none"}`}
+              className={`mt-2.5 max-w-md text-[15px] leading-relaxed ${
+                wide ? "text-soft-ink" : "text-parchment/90"
+              }`}
             >
               {localized.description}
             </p>
@@ -103,7 +111,7 @@ export default function ExperienceCard({
         </div>
 
         {!wide && (
-          <span className="mt-5 inline-flex w-fit items-center rounded-full bg-ink/60 px-3.5 py-1.5 text-meta text-parchment">
+          <span className="mt-5 inline-flex w-fit items-center rounded-full bg-ink/70 px-3.5 py-1.5 text-meta text-parchment">
             {localized.duration}
           </span>
         )}

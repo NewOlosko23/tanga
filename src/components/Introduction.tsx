@@ -13,17 +13,17 @@ export default function Introduction() {
   const { t } = useLanguage();
 
   return (
-    <section id="experience" className="relative overflow-hidden bg-parchment py-20 md:py-28 lg:py-32">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+    <section id="experience" className="relative overflow-hidden bg-parchment py-16 md:py-24 lg:py-28">
+      <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="relative z-10 lg:col-span-6 lg:pr-10">
           <Reveal>
             <h2 className="text-display">{t.intro.title}</h2>
           </Reveal>
           <Reveal delay={30}>
-            <p className="text-body mt-6 text-soft-ink lg:mt-7 lg:max-w-xl">{t.intro.p1}</p>
+            <p className="text-body mt-6 max-w-[60ch] text-soft-ink lg:mt-7">{t.intro.p1}</p>
           </Reveal>
           <Reveal delay={60}>
-            <p className="text-body mt-5 text-soft-ink lg:max-w-xl">{t.intro.p2}</p>
+            <p className="text-body mt-5 max-w-[60ch] text-soft-ink">{t.intro.p2}</p>
           </Reveal>
 
           <ul className="mt-9 divide-y divide-sand-line border-y border-sand-line lg:max-w-lg">
@@ -31,11 +31,11 @@ export default function Introduction() {
               <li key={f.label}>
                 <Reveal delay={90 + i * 30}>
                   <div className="flex items-baseline justify-between gap-4 py-3.5">
-                    <span className="flex items-center gap-3 font-display text-[15px] font-semibold">
+                    <span className="flex items-center gap-3 font-display text-base font-semibold">
                       <span className="size-[7px] shrink-0 rounded-full bg-ember" aria-hidden="true" />
                       {f.label}
                     </span>
-                    <span className="text-meta text-soft-ink/80">{f.note}</span>
+                    <span className="text-meta text-soft-ink/85">{f.note}</span>
                   </div>
                 </Reveal>
               </li>

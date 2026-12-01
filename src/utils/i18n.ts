@@ -20,7 +20,7 @@ const SUPPORTED_SET = new Set<LanguageCode>(["en", "fr", "sw", "de", "es"]);
 
 /**
  * Normalizes any browser locale, query value, or stored string into one of
- * the five supported Tangatanga Trails languages, defaulting to English.
+ * the five supported Tanga Trails languages, defaulting to English.
  */
 export function normalizeLanguage(raw: string | null | undefined): LanguageCode {
   if (!raw || typeof raw !== "string") return "en";

@@ -39,7 +39,7 @@ export default function Testimonials() {
   const [lead, second, third] = t.testimonials.items;
 
   return (
-    <section id="travelers" className="relative bg-parchment py-20 md:py-28">
+    <section id="travelers" className="relative bg-parchment py-16 md:py-24">
       <div className="container-x">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -63,7 +63,7 @@ export default function Testimonials() {
                 <PlaceTag place={lead.place} tone="dark" />
               </div>
               <blockquote className="mt-6 flex-1">
-                <p className="font-display text-lg font-medium leading-snug text-parchment md:text-2xl md:leading-[1.35]">
+                <p className="font-display text-lg font-medium leading-[1.45] text-parchment md:text-2xl md:leading-[1.4]">
                   &ldquo;{lead.quote}&rdquo;
                 </p>
               </blockquote>
@@ -101,7 +101,7 @@ export default function Testimonials() {
                   <PlaceTag place={second.place} tone="light" />
                 </div>
                 <blockquote className="flex-1">
-                  <p className="font-display text-base font-medium leading-snug text-ink sm:text-lg">
+                  <p className="font-display text-base font-medium leading-[1.45] text-ink sm:text-lg">
                     &ldquo;{second.quote}&rdquo;
                   </p>
                 </blockquote>
@@ -123,7 +123,7 @@ export default function Testimonials() {
                   <PlaceTag place={third.place} tone="light" />
                 </div>
                 <blockquote className="flex-1">
-                  <p className="font-display text-base font-medium leading-snug text-ink sm:text-lg">
+                  <p className="font-display text-base font-medium leading-[1.45] text-ink sm:text-lg">
                     &ldquo;{third.quote}&rdquo;
                   </p>
                 </blockquote>

@@ -9,9 +9,11 @@ import {
   Plus,
   WarningCircle,
   WhatsappLogo,
+  X,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { destinations, type DestinationId } from "../data/destinations";
+import type { ExperienceId } from "../data/experiences";
 import { site, whatsappUrl } from "../data/site";
 import {
   formatWhatsappEnquiry,
@@ -24,10 +26,21 @@ import Reveal from "./Reveal";
 type EnquiryFormProps = {
   /** Destination ID pre-selected from the destinations strip or footer. */
   presetDestination: string;
+  /** Optional safari experience selected from the experiences cards. */
+  presetExperience?: ExperienceId | "";
+  /** Clears the active experience preset chip. */
+  onClearPresetExperience?: () => void;
 };
 
 const tripTypeIds = ["day", "multi", "custom"] as const;
 type TripTypeId = (typeof tripTypeIds)[number];
+
+const experienceTripTypeMap: Record<ExperienceId, TripTypeId> = {
+  "big-five": "multi",
+  "golden-hour": "day",
+  culture: "day",
+  custom: "custom",
+};
 
 const today = new Date().toISOString().slice(0, 10);
 
@@ -35,7 +48,11 @@ const today = new Date().toISOString().slice(0, 10);
  * Safari planning enquiry section. Validates input, preserves entered values,
  * guards against rapid duplicate clicks, and formats a structured WhatsApp handoff.
  */
-export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
+export default function EnquiryForm({
+  presetDestination,
+  presetExperience = "",
+  onClearPresetExperience,
+}: EnquiryFormProps) {
   const { t } = useLanguage();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -69,6 +86,12 @@ export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
   }, [presetDestination]);
 
   useEffect(() => {
+    if (presetExperience) {
+      setTripType(experienceTripTypeMap[presetExperience]);
+    }
+  }, [presetExperience]);
+
+  useEffect(() => {
     return () => {
       if (cooldownTimerRef.current !== null) {
         window.clearTimeout(cooldownTimerRef.current);
@@ -86,6 +109,14 @@ export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
       : dateFrom || dateTo
         ? `${dateFrom || t.enquiry.compiledDatesTbc} ${t.enquiry.compiledDatesTo} ${dateTo || t.enquiry.compiledDatesTbc}`
         : t.enquiry.compiledDatesTbc;
+
+    const baseTripType = t.enquiry.tripTypes[tripType];
+    const selectedExperienceLabel = presetExperience
+      ? t.experiencesSection.items[presetExperience]?.name
+      : "";
+    const compiledTripType = selectedExperienceLabel
+      ? `${baseTripType} (${selectedExperienceLabel})`
+      : baseTripType;
 
     return formatWhatsappEnquiry(
       {
@@ -107,12 +138,25 @@ export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
         destination: destLabel,
         dates,
         groupSize,
-        tripType: t.enquiry.tripTypes[tripType],
+        tripType: compiledTripType,
         notes: message,
         noneLabel: t.enquiry.compiledNotesNone,
       }
     );
-  }, [t, name, phone, email, destination, dateFrom, dateTo, flexible, groupSize, tripType, message]);
+  }, [
+    t,
+    name,
+    phone,
+    email,
+    destination,
+    dateFrom,
+    dateTo,
+    flexible,
+    groupSize,
+    tripType,
+    presetExperience,
+    message,
+  ]);
 
   const compiledWhatsappHref = useMemo(() => whatsappUrl(compiled), [compiled]);
 
@@ -182,8 +226,8 @@ export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
     errors.phone === "invalid" ? t.enquiry.phoneInvalidError : t.enquiry.phoneError;
 
   return (
-    <section id="enquire" className="relative bg-parchment py-20 md:py-28 lg:py-32">
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-12">
+    <section id="enquire" className="relative bg-parchment py-16 md:py-24">
+      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-12">
         {/* Left: the invitation and direct contact details */}
         <div className="lg:col-span-5">
           <Reveal>
@@ -199,27 +243,33 @@ export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
             <div className="mt-8 rounded-[18px] border border-sand-line bg-parchment-deep p-5 sm:p-7 lg:mt-10 lg:max-w-lg">
               <p className="font-display text-base font-semibold">{t.enquiry.skipTitle}</p>
               <p className="text-meta mt-1.5 text-soft-ink">{t.enquiry.skipCopy}</p>
-              <div className="mt-5 flex flex-col gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href={whatsappUrl(t.site.defaultWhatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="enquiry-direct-whatsapp"
-                  className="btn btn-outline-dark px-5 py-2.5 text-sm"
+                  aria-label={`${t.enquiry.whatsappPrefix} ${site.whatsappDisplay}`}
+                  title={`${t.enquiry.whatsappPrefix} ${site.whatsappDisplay}`}
+                  className="btn btn-outline-dark size-11 shrink-0 p-0"
                 >
-                  <WhatsappLogo size={17} weight="fill" className="text-moss" />
-                  {t.enquiry.whatsappPrefix} {site.whatsappDisplay}
+                  <WhatsappLogo size={20} weight="fill" className="text-moss" aria-hidden="true" />
                 </a>
                 <a
                   href={site.telHref}
                   data-testid="enquiry-direct-phone"
-                  className="btn btn-outline-dark px-5 py-2.5 text-sm"
+                  aria-label={`${t.enquiry.callPrefix} ${site.whatsappDisplay}`}
+                  title={`${t.enquiry.callPrefix} ${site.whatsappDisplay}`}
+                  className="btn btn-outline-dark size-11 shrink-0 p-0"
                 >
-                  <Phone size={17} weight="bold" className="text-moss" />
-                  {t.enquiry.callPrefix} {site.whatsappDisplay}
+                  <Phone size={19} weight="bold" className="text-moss" aria-hidden="true" />
                 </a>
-                <a href={`mailto:${site.email}`} className="btn btn-outline-dark px-5 py-2.5 text-sm">
-                  <EnvelopeSimple size={17} weight="bold" className="text-moss" />
+                <a
+                  href={`mailto:${site.email}`}
+                  data-testid="enquiry-direct-email"
+                  className="btn btn-outline-dark min-h-[44px] px-5 py-2.5 text-sm"
+                >
+                  <EnvelopeSimple size={17} weight="bold" className="text-moss" aria-hidden="true" />
                   {site.email}
                 </a>
               </div>
@@ -238,6 +288,32 @@ export default function EnquiryForm({ presetDestination }: EnquiryFormProps) {
             noValidate
             className="rounded-[24px] border border-sand-line bg-paper p-5 shadow-[0_30px_70px_-40px_oklch(21%_0.025_155/0.4)] sm:rounded-[28px] sm:p-9"
           >
+            {presetExperience && (
+              <div
+                data-testid="selected-experience-banner"
+                className="mb-5 flex items-center justify-between gap-3 rounded-[12px] border border-moss/35 bg-parchment-deep px-4 py-2.5"
+              >
+                <p className="text-meta text-ink">
+                  <span className="font-semibold text-moss">
+                    {t.enquiry.experienceSelectedLabel}:
+                  </span>{" "}
+                  <span className="font-display font-semibold">
+                    {t.experiencesSection.items[presetExperience].name}
+                  </span>
+                </p>
+                {onClearPresetExperience && (
+                  <button
+                    type="button"
+                    onClick={onClearPresetExperience}
+                    data-testid="clear-preset-experience"
+                    aria-label={t.enquiry.clearExperienceAria}
+                    className="press-item flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sand-line bg-paper text-soft-ink hover:border-ember hover:text-ink"
+                  >
+                    <X size={14} weight="bold" />
+                  </button>
+                )}
+              </div>
+            )}
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="enq-name" className="field-label">
