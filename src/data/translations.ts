@@ -35,6 +35,10 @@ export type TranslationBundle = {
     scrollCueAria: string;
     imageAlt: string;
   };
+  trustedBy: {
+    label: string;
+    listAria: string;
+  };
   intro: {
     title: string;
     p1: string;
@@ -232,6 +236,10 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       scrollCueAria: "Scroll to the Tanga Trails experience",
       imageAlt:
         "Elephants crossing golden savanna under a lone acacia tree at sunset in the Maasai Mara, Kenya.",
+    },
+    trustedBy: {
+      label: "Trusted by",
+      listAria: "Trusted Kenyan tourism and conservation partners",
     },
     intro: {
       title: "Wild Kenya, planned around the traveler.",
@@ -629,6 +637,10 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       imageAlt:
         "Éléphants traversant la savane dorée sous un acacia au coucher du soleil dans le Maasai Mara, au Kenya.",
     },
+    trustedBy: {
+      label: "Reconnus par",
+      listAria: "Institutions partenaires du tourisme et de la conservation au Kenya",
+    },
     intro: {
       title: "Le Kenya sauvage, pensé autour du voyageur.",
       p1: "Tanga Trails est une agence de safari basée au Kenya. Nous organisons des safaris en 4x4, des sorties à l'heure dorée et des rencontres culturelles selon vos dates, vos envies et votre rythme, puis nous veillons à chaque détail.",
@@ -1024,6 +1036,10 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       scrollCueAria: "Shuka chini kuona uzoefu wa Tanga Trails",
       imageAlt:
         "Tembo wakivuka savana ya dhahabu chini ya mti wa mgunga wakati wa machweo katika Maasai Mara, Kenya.",
+    },
+    trustedBy: {
+      label: "Tunaaminiwa na",
+      listAria: "Washirika rasmi wa utalii na uhifadhi nchini Kenya",
     },
     intro: {
       title: "Kenya ya porini, iliyopangwa kulingana na msafiri.",
@@ -1421,6 +1437,10 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       imageAlt:
         "Elefanten ziehen bei Sonnenuntergang unter einer einzelnen Akazie durch die goldene Savanne der Maasai Mara.",
     },
+    trustedBy: {
+      label: "Anerkannt von",
+      listAria: "Partnerorganisationen für Tourismus und Naturschutz in Kenia",
+    },
     intro: {
       title: "Wildes Kenia, rund um Sie geplant.",
       p1: "Tanga Trails ist ein Safari-Anbieter mit Sitz in Kenia. Wir planen Pirschfahrten, Safaris im goldenen Licht und kulturelle Begegnungen nach Ihren Reisedaten, Interessen und Ihrem Tempo.",
@@ -1816,6 +1836,10 @@ export const translations: Record<LanguageCode, TranslationBundle> = {
       scrollCueAria: "Bajar a la experiencia Tanga Trails",
       imageAlt:
         "Elefantes cruzando la sabana dorada bajo una acacia al atardecer en Maasai Mara, Kenia.",
+    },
+    trustedBy: {
+      label: "Respaldados por",
+      listAria: "Organismos oficiales de turismo y conservación en Kenia",
     },
     intro: {
       title: "La Kenia salvaje, pensada en torno al viajero.",

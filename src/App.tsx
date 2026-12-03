@@ -3,6 +3,7 @@ import { LanguageProvider } from "./context/LanguageContext";
 import type { ExperienceId } from "./data/experiences";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import TrustedBy from "./components/TrustedBy";
 import TrailThread from "./components/TrailThread";
 import Introduction from "./components/Introduction";
 import ExperiencesSection from "./components/ExperiencesSection";
@@ -60,6 +61,7 @@ function AppContent() {
 
       <main>
         <Hero />
+        <TrustedBy />
         <Introduction />
         <ExperiencesSection onSelectExperience={chooseExperience} />
         <DestinationsStrip selected={presetDestination} onSelect={chooseDestination} />

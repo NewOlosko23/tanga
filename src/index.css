@@ -496,6 +496,31 @@
       opacity 240ms ease-out;
   }
 
+  /* Trusted By partner marquee: smooth GPU loop with pause on hover/focus */
+  @keyframes partner-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .partner-marquee-track {
+    animation: partner-marquee 34s linear infinite;
+    will-change: transform;
+  }
+  .partner-marquee:hover .partner-marquee-track,
+  .partner-marquee:focus-within .partner-marquee-track {
+    animation-play-state: paused;
+  }
+  .partner-logo-media {
+    transition: transform 200ms ease-out;
+  }
+  .partner-logo-item:hover .partner-logo-media,
+  .partner-logo-item:focus-visible .partner-logo-media {
+    transform: scale(1.1);
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -566,6 +591,21 @@
   .faq-panel,
   .faq-panel[data-open="true"] {
     transition-duration: 1ms;
+  }
+  .partner-marquee-track {
+    animation: none;
+    transform: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .partner-marquee-clone {
+    display: none;
+  }
+  .partner-logo-item:hover .partner-logo-media,
+  .partner-logo-item:focus-visible .partner-logo-media {
+    transform: none;
   }
   @media (hover: hover) and (pointer: fine) {
     .img-zoom:hover img,
